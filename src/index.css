@@ -2382,3 +2382,251 @@ h1, h2, h3, h4 {
   .splash-config-panel { padding: 24px; border-radius: 24px; }
   .splash-back-btn { top: 20px; left: 20px; }
 }
+
+/* S&L 3D Token Styling and Animations */
+.sl-token-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.sl-token-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  background: #0f172a;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.85);
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  font-size: 8px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* 1. Idle Bobbing Animation (Breathing/ready) */
+.is-idle .sl-token-head {
+  animation: slHeadIdle 2.2s ease-in-out infinite;
+}
+.is-idle .sl-token-body {
+  animation: slBodyIdle 2.2s ease-in-out infinite;
+}
+.is-idle .sl-token-left-arm {
+  transform-origin: 32px 48px;
+  animation: slLeftArmIdle 2.2s ease-in-out infinite;
+}
+.is-idle .sl-token-right-arm {
+  transform-origin: 68px 48px;
+  animation: slRightArmIdle 2.2s ease-in-out infinite;
+}
+.is-idle .sl-token-shadow {
+  transform-origin: 50px 92px;
+  animation: slShadowIdle 2.2s ease-in-out infinite;
+}
+
+@keyframes slHeadIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes slBodyIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+@keyframes slLeftArmIdle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes slRightArmIdle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg); }
+}
+@keyframes slShadowIdle {
+  0%, 100% { transform: scale(1); opacity: 0.28; }
+  50% { transform: scale(0.92); opacity: 0.2; }
+}
+
+/* 2. Running Animation (Path Morphing - Realistic Running Cycle) */
+.is-animating .sl-token-head {
+  animation: slHeadRun 0.45s ease-in-out infinite alternate;
+}
+.is-animating .sl-token-body {
+  animation: slBodyRun 0.45s ease-in-out infinite alternate;
+}
+.is-animating .sl-token-left-leg {
+  animation: slLeftLegRun 0.45s infinite linear;
+}
+.is-animating .sl-token-left-foot {
+  animation: slLeftFootRun 0.45s infinite linear;
+}
+.is-animating .sl-token-right-leg {
+  animation: slRightLegRun 0.45s infinite linear;
+}
+.is-animating .sl-token-right-foot {
+  animation: slRightFootRun 0.45s infinite linear;
+}
+.is-animating .sl-token-left-arm {
+  animation: slLeftArmRun 0.45s infinite linear;
+}
+.is-animating .sl-token-right-arm {
+  animation: slRightArmRun 0.45s infinite linear;
+}
+.is-animating .sl-token-shadow {
+  transform-origin: 50px 92px;
+  animation: slShadowRun 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes slHeadRun {
+  0% { transform: translateY(0) rotate(-3deg); }
+  100% { transform: translateY(-5px) rotate(3deg); }
+}
+@keyframes slBodyRun {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2.5px); }
+}
+@keyframes slShadowRun {
+  0% { transform: scale(1.05); opacity: 0.3; }
+  100% { transform: scale(0.85); opacity: 0.18; }
+}
+
+/* Biomechanically coordinated run cycles */
+@keyframes slLeftLegRun {
+  0%, 100% { d: path("M 38 68 L 26 78 L 14 74"); }
+  25% { d: path("M 38 68 L 35 78 L 32 86"); }
+  50% { d: path("M 38 68 L 48 80 L 54 84"); }
+  75% { d: path("M 38 68 L 34 82 L 26 88"); }
+}
+@keyframes slLeftFootRun {
+  0%, 100% { d: path("M 14 74 L 10 72"); }
+  25% { d: path("M 32 86 L 28 89"); }
+  50% { d: path("M 54 84 L 60 82"); }
+  75% { d: path("M 26 88 L 20 89"); }
+}
+
+@keyframes slRightLegRun {
+  0%, 100% { d: path("M 62 68 L 52 80 L 46 84"); }
+  25% { d: path("M 62 68 L 66 82 L 74 88"); }
+  50% { d: path("M 62 68 L 74 78 L 86 74"); }
+  75% { d: path("M 62 68 L 65 78 L 68 86"); }
+}
+@keyframes slRightFootRun {
+  0%, 100% { d: path("M 46 84 L 40 82"); }
+  25% { d: path("M 74 88 L 80 89"); }
+  50% { d: path("M 86 74 L 90 72"); }
+  75% { d: path("M 68 86 L 72 89"); }
+}
+
+@keyframes slLeftArmRun {
+  0%, 100% { d: path("M 32 48 L 20 44 L 12 36"); }
+  50% { d: path("M 32 48 L 36 56 L 42 46"); }
+}
+@keyframes slRightArmRun {
+  0%, 100% { d: path("M 68 48 L 64 56 L 58 46"); }
+  50% { d: path("M 68 48 L 80 44 L 88 36"); }
+}
+
+.facing-left svg {
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+
+/* S&L Goti Speed modifiers (slow: 1-2-3 vs fast: 4-5-6) */
+.speed-slow.is-animating .sl-token-head,
+.speed-slow.is-animating .sl-token-body,
+.speed-slow.is-animating .sl-token-left-leg,
+.speed-slow.is-animating .sl-token-left-foot,
+.speed-slow.is-animating .sl-token-right-leg,
+.speed-slow.is-animating .sl-token-right-foot,
+.speed-slow.is-animating .sl-token-left-arm,
+.speed-slow.is-animating .sl-token-right-arm,
+.speed-slow.is-animating .sl-token-shadow {
+  animation-duration: 0.76s;
+}
+
+.speed-fast.is-animating .sl-token-head,
+.speed-fast.is-animating .sl-token-body,
+.speed-fast.is-animating .sl-token-left-leg,
+.speed-fast.is-animating .sl-token-left-foot,
+.speed-fast.is-animating .sl-token-right-leg,
+.speed-fast.is-animating .sl-token-right-foot,
+.speed-fast.is-animating .sl-token-left-arm,
+.speed-fast.is-animating .sl-token-right-arm,
+.speed-fast.is-animating .sl-token-shadow {
+  animation-duration: 0.32s;
+}
+
+/* S&L 3D Celebrating/Dancing Animation */
+.is-dancing {
+  animation: slDanceJump 0.5s ease-in-out infinite alternate;
+}
+.is-dancing .sl-token-head {
+  animation: slHeadDance 0.25s ease-in-out infinite alternate;
+}
+.is-dancing .sl-token-body {
+  animation: slBodyDance 0.25s ease-in-out infinite alternate;
+}
+.is-dancing .sl-token-left-arm {
+  transform-origin: 32px 48px;
+  animation: slLeftArmDance 0.25s ease-in-out infinite alternate;
+}
+.is-dancing .sl-token-right-arm {
+  transform-origin: 68px 48px;
+  animation: slRightArmDance 0.25s ease-in-out infinite alternate-reverse;
+}
+.is-dancing .sl-token-left-leg {
+  transform-origin: 38px 68px;
+  animation: slLeftLegDance 0.25s ease-in-out infinite alternate-reverse;
+}
+.is-dancing .sl-token-right-leg {
+  transform-origin: 62px 68px;
+  animation: slRightLegDance 0.25s ease-in-out infinite alternate;
+}
+.is-dancing .sl-token-shadow {
+  transform-origin: 50px 92px;
+  animation: slShadowDance 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes slDanceJump {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-16px); }
+}
+@keyframes slHeadDance {
+  0% { transform: rotate(-8deg) scale(1.04); }
+  100% { transform: rotate(8deg) scale(1.04); }
+}
+@keyframes slBodyDance {
+  0% { transform: rotate(-4deg); }
+  100% { transform: rotate(4deg); }
+}
+@keyframes slLeftArmDance {
+  0% { transform: rotate(-40deg); }
+  100% { transform: rotate(-120deg); }
+}
+@keyframes slRightArmDance {
+  0% { transform: rotate(40deg); }
+  100% { transform: rotate(120deg); }
+}
+@keyframes slLeftLegDance {
+  0% { transform: rotate(-15deg) translateY(-2px); }
+  100% { transform: rotate(15deg) translateY(2px); }
+}
+@keyframes slRightLegDance {
+  0% { transform: rotate(-15deg) translateY(-2px); }
+  100% { transform: rotate(15deg) translateY(2px); }
+}
+@keyframes slShadowDance {
+  0% { transform: scale(1.05); opacity: 0.28; }
+  100% { transform: scale(0.72); opacity: 0.15; }
+}
+
+
+
+
+

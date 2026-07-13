@@ -23,6 +23,9 @@ import {
   renderChessDraw,
   renderChessPromotion,
   renderChessIllegal,
+  renderSlSnake,
+  renderSlLadder,
+  renderSlFirework,
 } from './synth';
 
 /** Master output volume (0..1). */
@@ -47,6 +50,9 @@ export const SOUND_REGISTRY: Record<SoundId, SoundDef> = {
   chessDraw: { kind: 'synth', volume: 0.65, render: renderChessDraw },
   chessPromotion: { kind: 'synth', volume: 0.7, render: renderChessPromotion },
   chessIllegal: { kind: 'synth', volume: 0.5, render: renderChessIllegal },
+  slSnake:       { kind: 'synth', volume: 0.75, render: renderSlSnake },
+  slLadder:      { kind: 'synth', volume: 0.75, render: renderSlLadder },
+  slFirework:    { kind: 'synth', volume: 0.35, render: renderSlFirework },
 };
 
 export const ALL_SOUND_IDS = Object.keys(SOUND_REGISTRY) as SoundId[];

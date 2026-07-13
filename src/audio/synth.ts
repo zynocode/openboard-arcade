@@ -86,6 +86,7 @@ function noise(ctx: OfflineAudioContext, o: NoiseOpts) {
 
 // Musical note frequencies (equal temperament)
 const N = {
+  C4: 261.63, E4: 329.63, G4: 392.00,
   C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880.0,
   C6: 1046.5, E6: 1318.5, G6: 1568.0, C7: 2093.0,
 };
@@ -180,6 +181,18 @@ export function renderGameWin(sampleRate: number): Promise<AudioBuffer> {
     }
   });
 }
+
+/** Cracker explosion pop sound for fireworks celebration (~400ms). */
+export function renderSlFirework(sampleRate: number): Promise<AudioBuffer> {
+  return render(sampleRate, 0.4, (ctx) => {
+    // Low bass rumble
+    tone(ctx, { type: 'sine', freq: 160, freqEnd: 40, start: 0, dur: 0.35, gain: 0.3, attack: 0.01 });
+    // Sharp crackle noise burst
+    noise(ctx, { start: 0, dur: 0.15, gain: 0.25, filter: 'bandpass', freq: 1200, q: 2, decay: 4 });
+    noise(ctx, { start: 0.06, dur: 0.1, gain: 0.15, filter: 'highpass', freq: 3000, decay: 6 });
+  });
+}
+
 
 /** Soft UI tap — button click (~45ms). */
 export function renderButtonClick(sampleRate: number): Promise<AudioBuffer> {
@@ -281,3 +294,26 @@ export function renderChessIllegal(sampleRate: number): Promise<AudioBuffer> {
   });
 }
 
+/** Snake bite — descending glide + hiss (~700ms). */
+export function renderSlSnake(sampleRate: number): Promise<AudioBuffer> {
+  return render(sampleRate, 0.7, (ctx) => {
+    // Descending pitch glide (falling sensation)
+    tone(ctx, { type: 'sawtooth', freq: 520, freqEnd: 120, start: 0, dur: 0.55, gain: 0.22, attack: 0.01 });
+    tone(ctx, { type: 'sine', freq: 400, freqEnd: 80, start: 0.05, dur: 0.5, gain: 0.14, attack: 0.01 });
+    // Hiss noise layer
+    noise(ctx, { start: 0, dur: 0.35, gain: 0.12, filter: 'bandpass', freq: 2200, q: 1.5, decay: 2 });
+  });
+}
+
+/** Ladder climb — ascending chime cascade (~600ms). */
+export function renderSlLadder(sampleRate: number): Promise<AudioBuffer> {
+  return render(sampleRate, 0.6, (ctx) => {
+    // Rising arpeggio
+    const steps = [N.C4, N.E4, N.G4, N.C5, N.E5];
+    steps.forEach((f, i) => {
+      tone(ctx, { type: 'triangle', freq: f, start: i * 0.07, dur: 0.28, gain: 0.18 });
+    });
+    // Sparkle noise burst at peak
+    noise(ctx, { start: 0.22, dur: 0.3, gain: 0.06, filter: 'highpass', freq: 6000, decay: 2 });
+  });
+}

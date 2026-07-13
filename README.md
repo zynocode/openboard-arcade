@@ -92,11 +92,19 @@ Play offline instantly. No accounts. No downloads. Just open the browser and pla
 - [x] PGN Export and interactive move history viewer
 - [x] Dynamic Board themes with glassmorphism UI
 
-### 🔜 Upcoming Games & Features (Snake & Ladder, Sudoku)
+### ✅ v1.2.0 — Snake & Ladder (Released)
+- [x] Standalone 3D Dice Adaptation with physics-based roll rotations
+- [x] Multi-Theme support (Classic 🎲, Jungle 🌿, Space 🚀, Neon ⚡ with Glow Filters)
+- [x] Procedural SFX (Gliding Sawtooth Hiss for Snake slide, ascending arpeggio chime for Ladder climb)
+- [x] Rubber-band AI strategy (weighted bias rolls when lagging, pity systems, and hunter rules)
+- [x] High-fidelity 3D goti emoji runner with foreground/background depth and biomechanical joints path morphing running cycle
+- [x] Dynamic roll-dependent walking speeds (Slow Walk for 1-2-3, Fast Sprint for 4-5-6)
+- [x] Victory celebration mode featuring custom goti dance moves (jumps, head sways, arm waves), background Canvas fireworks, and synchronized crackers pop sounds
+
+### 🔜 Upcoming Games & Features (Sudoku, Tic Tac Toe)
 
 | Game | Status | Priority |
 |---|---|---|
-| 🎯 Snake & Ladder | Planned | High |
 | ❌ Tic Tac Toe | Planned | Medium |
 | 🐍 Snake Game | Planned | Medium |
 | 🧩 Sudoku | Planned | Medium |

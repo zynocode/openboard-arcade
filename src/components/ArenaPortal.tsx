@@ -38,7 +38,7 @@ const gamesList: GameItem[] = [
     title: 'Snake & Ladder',
     description: 'Procedural dice, slides, chutes and ladders. Local pass-and-play or vs active computer bots.',
     icon: '🎯',
-    status: 'upcoming',
+    status: 'playable',
     tags: ['Family', '2-4 Players'],
     accentColor: '#22c55e',
     glowColor: 'rgba(34, 197, 94, 0.25)',
