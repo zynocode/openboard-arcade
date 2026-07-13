@@ -1,7 +1,7 @@
 {
   "name": "openboard-arcade",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A premium open-source collection of multiplayer browser board games and retro minigames built with React 19, Phaser 4, and TypeScript. Featuring Ludo Royale and Stockfish-powered Chess.",
   "keywords": [
     "react-chess",

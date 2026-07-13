@@ -21,7 +21,10 @@ export type SoundId =
   | 'chessCheckmate'
   | 'chessDraw'
   | 'chessPromotion'
-  | 'chessIllegal';
+  | 'chessIllegal'
+  | 'slSnake'
+  | 'slLadder'
+  | 'slFirework';
 
 /** How a sound's AudioBuffer is produced. */
 export type SoundKind = 'file' | 'synth';

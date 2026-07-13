@@ -17,6 +17,8 @@
 - [x] Phase 9: Full Screen Bleed Glass Layout & Match History Feed
 - [x] Phase 10: Traditional Ludo UI Skin & Screen Background
 - [x] Phase 11: Traditional Menu Theme & Brand Update
+- [x] Phase 12: Snake & Ladder — Initial Pure React/Canvas Implementation
+- [x] Phase 13: Snake & Ladder — 3D Dice, Themes, Audio & Smart Rubber-Band AI
 
 ## Known Issues
 *None*
