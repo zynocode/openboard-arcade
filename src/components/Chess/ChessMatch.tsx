@@ -223,11 +223,8 @@ export const ChessMatch: React.FC<ChessMatchProps> = ({
     );
   };
 
-  useEffect(() => {
-    if (gameMode !== 'local' || isEffectivelyOver) return;
-    const shouldBeFlipped = turn === 'b';
-    if (shouldBeFlipped !== isFlipped) flipBoard();
-  }, [turn]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Pass & Play (local) mode: board stays fixed — no auto-flip on turn change.
+  // Both players share the same screen; flipping every turn causes confusion.
 
   const overlayStatus = resignedColor
     ? { isGameOver: true, isCheck: false, winner: (resignedColor === 'w' ? 'b' : 'w') as PieceColor, reason: 'checkmate' as const }
