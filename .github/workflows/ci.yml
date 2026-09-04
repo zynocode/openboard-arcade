@@ -1,4 +1,4 @@
-name: 🔧 CI — Lint & Build
+name: 🔧 CI — Lint, Test & Build
 
 on:
   push:
@@ -11,16 +11,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint-and-build:
-    name: Lint & Build
+  lint-test-and-build:
+    name: Lint, Test & Build
     runs-on: ubuntu-latest
 
     steps:
       - name: 📥 Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: 🟢 Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
@@ -30,6 +30,9 @@ jobs:
 
       - name: 🔍 Lint (oxlint)
         run: npm run lint
+
+      - name: 🧪 Test
+        run: npm run test
 
       - name: 🏗️ Build
         run: npm run build

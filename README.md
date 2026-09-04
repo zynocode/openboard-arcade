@@ -2,6 +2,10 @@
 
 <div align="center">
 
+**[Live Demo](https://openboard-arcade.vercel.app) · [GitHub Repository](https://github.com/zynocode/openboard-arcade)**
+
+<br/>
+
 [![OpenBoard Arcade](https://img.shields.io/badge/OpenBoard%20Arcade-Browser%20Games-blueviolet?style=for-the-badge&logo=gamepad&logoColor=white)](https://github.com/zynocode/openboard-arcade)
 [![Version](https://img.shields.io/github/v/release/zynocode/openboard-arcade?style=for-the-badge&color=brightgreen&label=version)](https://github.com/zynocode/openboard-arcade/releases)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
@@ -18,7 +22,7 @@
 **A premium open-source collection of multiplayer browser board games and retro minigames built with React 19, Phaser 4, and TypeScript. Featuring Ludo Royale and Stockfish-powered Web Chess. Offline-first, zero install.**
 Play offline instantly. No accounts. No downloads. Just open the browser and play your favorite web-based board games.
 
-[🕹️ Play Now →](https://github.com/zynocode/openboard-arcade) &nbsp;·&nbsp; [🐛 Report Bug](https://github.com/zynocode/openboard-arcade/issues/new?labels=bug) &nbsp;·&nbsp; [💡 Request Feature](https://github.com/zynocode/openboard-arcade/issues/new?labels=enhancement) &nbsp;·&nbsp; [🤝 Contribute](CONTRIBUTING.md)
+[🕹️ Play Live Demo →](https://openboard-arcade.vercel.app) &nbsp;·&nbsp; [🐛 Report Bug](https://github.com/zynocode/openboard-arcade/issues/new?labels=bug) &nbsp;·&nbsp; [💡 Request Feature](https://github.com/zynocode/openboard-arcade/issues/new?labels=enhancement) &nbsp;·&nbsp; [🤝 Contribute](CONTRIBUTING.md)
 
 </div>
 
